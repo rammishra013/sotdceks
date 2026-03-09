@@ -1,0 +1,58 @@
+# ─── Secrets ───
+.env
+.env.prod
+!.env.example
+!.env.prod.example
+IMPLEMENTATION_SUMMARY.md
+# ─── SSL Certificates ───
+infra/nginx/ssl/*.pem
+infra/nginx/ssl/*.crt
+infra/nginx/ssl/*.key
+
+# ─── Reference (large, not part of new codebase) ───
+reference/
+
+# ─── OS ───
+.DS_Store
+Thumbs.db
+
+# ─── Python ───
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+.claude
+# ─── Node ───
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ─── IDE ───
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Docker volumes (local) ───
+postgres_data/
+redis_data/
+minio_data/
+
+# ─── Test / Coverage ───
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ─── Build artifacts ───
+*.log
+docs
+MND_Rank1_Opex360AI_Report.pdf
+Screenshot 2026-02-07 at 19.58.58.png
+WORKLOG.md
+GUIDE.md
+CLAUDE.md
+/bin
+id_ed25519

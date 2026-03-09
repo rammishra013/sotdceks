@@ -1,0 +1,241 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { ScrollText, Loader2, AlertCircle, Filter, Download } from 'lucide-react'
+import { adminApi, type AuditLog } from '../../services/adminApi'
+import { exportToCsv } from '../../utils/exportCsv'
+
+function formatTimestamp(ts: string | null): string {
+  if (!ts) return '-'
+  return new Date(ts).toLocaleString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+}
+
+const actionColors: Record<string, string> = {
+  login: 'bg-v-green/20 text-v-green',
+  logout: 'bg-v-muted/20 text-v-muted',
+  register: 'bg-v-blue/20 text-v-blue',
+  analysis_run: 'bg-v-purple/20 text-v-purple',
+  report_generate: 'bg-v-orange/20 text-v-orange',
+  data_upload: 'bg-v-blue/20 text-v-blue',
+  password_change: 'bg-v-yellow/20 text-v-yellow',
+  user_deactivate: 'bg-v-red/20 text-v-red',
+}
+
+export default function AuditLogPage() {
+  const [actionFilter, setActionFilter] = useState('')
+  const [entityFilter, setEntityFilter] = useState('')
+  const [page, setPage] = useState(0)
+  const pageSize = 25
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['audit-logs', actionFilter, entityFilter, page],
+    queryFn: () =>
+      adminApi
+        .listAuditLogs({
+          limit: pageSize,
+          offset: page * pageSize,
+          action: actionFilter || undefined,
+          entity_type: entityFilter || undefined,
+        })
+        .then((r) => r.data),
+  })
+
+  const logs = data?.logs || []
+  const total = data?.total || 0
+  const totalPages = Math.ceil(total / pageSize)
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-v-text flex items-center gap-2">
+          <ScrollText className="w-6 h-6 text-v-purple" />
+          Audit Log
+        </h1>
+        <p className="text-sm text-v-muted mt-1">
+          Track all system actions and user activity
+        </p>
+      </div>
+
+      {logs.length > 0 && (
+        <button
+          onClick={() =>
+            exportToCsv(
+              'audit-log.csv',
+              logs.map((l: AuditLog) => ({
+                timestamp: l.timestamp || '',
+                user: l.user_email || '',
+                action: l.action,
+                entity_type: l.entity_type || '',
+                entity_id: l.entity_id || '',
+                ip_address: l.ip_address || '',
+              }))
+            )
+          }
+          className="btn-secondary text-sm flex items-center gap-2"
+        >
+          <Download size={14} />
+          Export CSV
+        </button>
+      )}
+
+      {/* Filters */}
+      <div className="card">
+        <div className="flex items-center gap-2 mb-3">
+          <Filter size={14} className="text-v-muted" />
+          <span className="text-sm font-medium text-v-text">Filters</span>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <input
+            type="text"
+            value={actionFilter}
+            onChange={(e) => {
+              setActionFilter(e.target.value)
+              setPage(0)
+            }}
+            placeholder="Action (e.g. login, upload)"
+            className="input-field w-auto text-sm"
+          />
+          <input
+            type="text"
+            value={entityFilter}
+            onChange={(e) => {
+              setEntityFilter(e.target.value)
+              setPage(0)
+            }}
+            placeholder="Entity type (e.g. analysis, report)"
+            className="input-field w-auto text-sm"
+          />
+          {(actionFilter || entityFilter) && (
+            <button
+              onClick={() => {
+                setActionFilter('')
+                setEntityFilter('')
+                setPage(0)
+              }}
+              className="btn-secondary text-sm"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
+
+      {isLoading && (
+        <div className="card flex items-center justify-center py-16">
+          <Loader2 className="w-8 h-8 text-v-blue animate-spin" />
+        </div>
+      )}
+
+      {isError && (
+        <div className="card flex flex-col items-center justify-center py-16 text-center">
+          <AlertCircle className="w-12 h-12 text-v-red mb-4" />
+          <p className="text-v-text font-medium">Failed to load audit logs</p>
+          <p className="text-v-muted text-sm mt-1">
+            You may not have admin access.
+          </p>
+        </div>
+      )}
+
+      {!isLoading && !isError && logs.length === 0 && (
+        <div className="card flex flex-col items-center justify-center py-16 text-center">
+          <ScrollText className="w-12 h-12 text-v-muted mb-4" />
+          <p className="text-v-text font-medium">No audit logs found</p>
+        </div>
+      )}
+
+      {logs.length > 0 && (
+        <>
+          <div className="card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-v-grid/30">
+                    <th className="px-3 py-2 text-xs font-semibold uppercase text-v-muted">
+                      Timestamp
+                    </th>
+                    <th className="px-3 py-2 text-xs font-semibold uppercase text-v-muted">
+                      User
+                    </th>
+                    <th className="px-3 py-2 text-xs font-semibold uppercase text-v-muted">
+                      Action
+                    </th>
+                    <th className="px-3 py-2 text-xs font-semibold uppercase text-v-muted">
+                      Entity
+                    </th>
+                    <th className="px-3 py-2 text-xs font-semibold uppercase text-v-muted">
+                      IP
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-v-grid/20">
+                  {logs.map((log: AuditLog) => (
+                    <tr key={log.id} className="hover:bg-v-grid/10">
+                      <td className="px-3 py-2 text-v-muted whitespace-nowrap text-xs">
+                        {formatTimestamp(log.timestamp)}
+                      </td>
+                      <td className="px-3 py-2 text-v-text">
+                        {log.user_email || '-'}
+                      </td>
+                      <td className="px-3 py-2">
+                        <span
+                          className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${
+                            actionColors[log.action] || 'bg-v-grid/30 text-v-text'
+                          }`}
+                        >
+                          {log.action}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2 text-v-muted text-xs">
+                        {log.entity_type || '-'}
+                        {log.entity_id && (
+                          <span className="text-v-muted/50 ml-1">
+                            ({log.entity_id.slice(0, 8)})
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2 text-v-muted text-xs">
+                        {log.ip_address || '-'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-v-muted">
+                Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of{' '}
+                {total}
+              </p>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setPage(Math.max(0, page - 1))}
+                  disabled={page === 0}
+                  className="btn-secondary text-sm px-3 py-1 disabled:opacity-40"
+                >
+                  Prev
+                </button>
+                <button
+                  onClick={() => setPage(Math.min(totalPages - 1, page + 1))}
+                  disabled={page >= totalPages - 1}
+                  className="btn-secondary text-sm px-3 py-1 disabled:opacity-40"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}

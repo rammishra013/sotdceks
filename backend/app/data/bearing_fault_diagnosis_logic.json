@@ -1,0 +1,430 @@
+{
+  "diagnosis_system": {
+    "title": "Condition Assessment for Antifriction Bearing",
+    "total_weightage": 100,
+    "parameters": [
+      {
+        "id": "A",
+        "name": "Overall envelop value",
+        "weightage": 5,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "A1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 0.5
+          },
+          {
+            "level": 2,
+            "code": "A2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 3,
+            "code": "A3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 1.5
+          },
+          {
+            "level": 4,
+            "code": "A4",
+            "condition": ">150% variance from best performance",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Overall acceleration value",
+        "weightage": 5,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "B1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 0.5
+          },
+          {
+            "level": 2,
+            "code": "B2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 3,
+            "code": "B3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 1.5
+          },
+          {
+            "level": 4,
+            "code": "B4",
+            "condition": ">150% variance from best performance",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "name": "BPFO harmonic energy",
+        "description": "Ball Pass Frequency Outer race harmonic energy",
+        "weightage": 5,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "C1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 0.5
+          },
+          {
+            "level": 2,
+            "code": "C2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 3,
+            "code": "C3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 1.5
+          },
+          {
+            "level": 4,
+            "code": "C4",
+            "condition": ">150% variance from best performance",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "name": "BPFI Harmonic energy",
+        "description": "Ball Pass Frequency Inner race Harmonic energy",
+        "weightage": 5,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "D1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 0.5
+          },
+          {
+            "level": 2,
+            "code": "D2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 3,
+            "code": "D3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 1.5
+          },
+          {
+            "level": 4,
+            "code": "D4",
+            "condition": ">150% variance from best performance",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "id": "E",
+        "name": "BSF harmonic energy",
+        "description": "Ball Spin Frequency harmonic energy",
+        "weightage": 5,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "E1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 0.5
+          },
+          {
+            "level": 2,
+            "code": "E2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 3,
+            "code": "E3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 1.5
+          },
+          {
+            "level": 4,
+            "code": "E4",
+            "condition": ">150% variance from best performance",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "id": "F",
+        "name": "FTF Harmonic energy",
+        "description": "Fundamental Train Frequency Harmonic energy",
+        "weightage": 5,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "F1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 0.5
+          },
+          {
+            "level": 2,
+            "code": "F2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 3,
+            "code": "F3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 1.5
+          },
+          {
+            "level": 4,
+            "code": "F4",
+            "condition": ">150% variance from best performance",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "id": "G",
+        "name": "Total Harmonic energy",
+        "weightage": 20,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "G1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 2
+          },
+          {
+            "level": 2,
+            "code": "G2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 4
+          },
+          {
+            "level": 3,
+            "code": "G3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 6
+          },
+          {
+            "level": 4,
+            "code": "G4",
+            "condition": ">150% variance from best performance",
+            "score": 8
+          }
+        ]
+      },
+      {
+        "id": "H",
+        "name": "Running speed sidebands value around BPFI's any harmonics",
+        "description": "Sidebands around Ball Pass Frequency Inner race harmonics",
+        "weightage": 30,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "H1",
+            "condition": ">10% variance from best performance",
+            "score": 3
+          },
+          {
+            "level": 2,
+            "code": "H2",
+            "condition": ">20% variance from best performance",
+            "score": 6
+          },
+          {
+            "level": 3,
+            "code": "H3",
+            "condition": ">30% variance from best performance",
+            "score": 9
+          },
+          {
+            "level": 4,
+            "code": "H4",
+            "condition": ">40% variance from best performance",
+            "score": 12
+          }
+        ]
+      },
+      {
+        "id": "I",
+        "name": "Kurtosis",
+        "weightage": 10,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "I1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 2,
+            "code": "I2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 2
+          },
+          {
+            "level": 3,
+            "code": "I3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 3
+          },
+          {
+            "level": 4,
+            "code": "I4",
+            "condition": ">150% variance from best performance",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "id": "J",
+        "name": "Crest factor",
+        "weightage": 10,
+        "severity_levels": [
+          {
+            "level": 1,
+            "code": "J1",
+            "condition": ">20% and <50% variance from best performance",
+            "score": 1
+          },
+          {
+            "level": 2,
+            "code": "J2",
+            "condition": ">50% and <100% variance from best performance",
+            "score": 2
+          },
+          {
+            "level": 3,
+            "code": "J3",
+            "condition": ">100% and <150% variance from best performance",
+            "score": 3
+          },
+          {
+            "level": 4,
+            "code": "J4",
+            "condition": ">150% variance from best performance",
+            "score": 4
+          }
+        ]
+      }
+    ],
+    "recommendation_rules": [
+      {
+        "severity_level": 1,
+        "score_threshold": 10,
+        "logic": {
+          "description": "If all of the above condition with Red in AND logic AND greens in OR logic satisfies",
+          "rule": "Red conditions must all be satisfied (AND) and at least one Green condition must be satisfied (OR)"
+        },
+        "recommendation": "Lubrication to be done",
+        "urgency": "Low",
+        "action_timeline": "Routine maintenance"
+      },
+      {
+        "severity_level": 2,
+        "score_threshold": 20,
+        "logic": {
+          "description": "If all of the above condition with Reds in AND logic AND greens in OR logic satisfies",
+          "rule": "Red conditions must all be satisfied (AND) and at least one Green condition must be satisfied (OR)"
+        },
+        "recommendation": "Lubrication to be done followed by replacement to be planned in 4 weeks",
+        "urgency": "Medium",
+        "action_timeline": "4 weeks"
+      },
+      {
+        "severity_level": 3,
+        "score_threshold": 30,
+        "logic": {
+          "description": "If all in AND logic satisfy give the recommendation to replace the bearing in 2 weeks. If Red are satisfied in AND logic AND Green in OR logic, give recommendation to relubricate and replace the bearing in 2 weeks",
+          "primary_rule": "All critical conditions satisfied (AND) → Replace in 2 weeks",
+          "secondary_rule": "Red conditions all satisfied (AND) and at least one Green (OR) → Relubricate and replace in 2 weeks"
+        },
+        "recommendation": "Lubrication to be done and bearing replacement to be planned in 2 weeks followed by frequent data collection and AI driven analysis",
+        "urgency": "High",
+        "action_timeline": "2 weeks",
+        "monitoring": "Frequent data collection with AI-driven analysis required"
+      },
+      {
+        "severity_level": 4,
+        "score_threshold": 40,
+        "logic": {
+          "description": "If all in AND logic satisfy give the recommendation to replace the bearing immediately. If Red are satisfied in AND logic AND Green in OR logic, give recommendation to relubricate and replace the bearing in 1 week",
+          "primary_rule": "All critical conditions satisfied (AND) → Replace immediately",
+          "secondary_rule": "Red conditions all satisfied (AND) and at least one Green (OR) → Relubricate and replace in 1 week"
+        },
+        "recommendation": "Immediate bearing replacement as it may damage any time and lead to secondary damage to seals and shaft seizer",
+        "urgency": "Critical",
+        "action_timeline": "Immediate",
+        "risk": "May cause secondary damage to seals and shaft seizure"
+      }
+    ],
+    "scoring_system": {
+      "description": "Total score is calculated by summing the weighted scores of all parameters",
+      "formula": "Total Score = Σ(Parameter Score × Parameter Weightage)",
+      "interpretation": [
+        {
+          "score_range": "0-10",
+          "condition": "Good - Minor deviation from baseline",
+          "action": "Routine lubrication"
+        },
+        {
+          "score_range": "11-20",
+          "condition": "Fair - Moderate deviation requiring attention",
+          "action": "Lubrication and plan replacement in 4 weeks"
+        },
+        {
+          "score_range": "21-30",
+          "condition": "Poor - Significant deviation requiring urgent action",
+          "action": "Relubrication and replacement in 2 weeks with monitoring"
+        },
+        {
+          "score_range": "31-100",
+          "condition": "Critical - Severe deviation requiring immediate action",
+          "action": "Immediate replacement to prevent catastrophic failure"
+        }
+      ]
+    },
+    "diagnostic_logic": {
+      "color_coding": {
+        "red": "Critical condition that must be satisfied",
+        "green": "Warning condition that should be monitored"
+      },
+      "logic_operators": {
+        "AND": "All specified conditions must be true",
+        "OR": "At least one of the specified conditions must be true"
+      },
+      "evaluation_sequence": [
+        "Calculate individual parameter scores based on variance from best performance",
+        "Apply weightage to each parameter score",
+        "Sum all weighted scores to get total score",
+        "Evaluate logic conditions (Red AND, Green OR)",
+        "Determine severity level based on score threshold",
+        "Generate recommendation based on severity level and logic satisfaction"
+      ]
+    },
+    "notes": {
+      "variance_measurement": "All variance measurements are relative to the best bearing performance baseline",
+      "frequency_components": {
+        "BPFO": "Ball Pass Frequency Outer race - indicates outer race defects",
+        "BPFI": "Ball Pass Frequency Inner race - indicates inner race defects",
+        "BSF": "Ball Spin Frequency - indicates rolling element defects",
+        "FTF": "Fundamental Train Frequency - indicates cage defects"
+      },
+      "statistical_indicators": {
+        "Kurtosis": "Measures the 'tailedness' of the vibration signal distribution - high kurtosis indicates impulsive events",
+        "Crest Factor": "Ratio of peak value to RMS value - high crest factor indicates shock/impact events"
+      }
+    }
+  }
+}

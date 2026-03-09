@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXORA — Vibration Analysis Platform</title>
+    <script>
+      // One-time migration: reset to light theme for v2 theme system
+      (function() {
+        if (!localStorage.getItem('nexora-theme-v2')) {
+          localStorage.removeItem('nexora-theme');
+          localStorage.setItem('nexora-theme-v2', '1');
+        }
+        var t = localStorage.getItem('nexora-theme');
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-v-bg text-v-text antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

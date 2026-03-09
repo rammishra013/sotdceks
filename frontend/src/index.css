@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   Theme Variables — Space-separated RGB for Tailwind
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --v-bg: 247 248 250;
+  --v-panel: 255 255 255;
+  --v-grid: 226 228 233;
+  --v-text: 17 24 39;
+  --v-muted: 107 114 128;
+  --v-blue: 59 130 246;
+  --v-purple: 139 92 246;
+  --v-orange: 245 158 11;
+  --v-yellow: 234 179 8;
+  --v-red: 239 68 68;
+  --v-green: 16 185 129;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --v-bg: 6 6 8;
+  --v-panel: 16 16 20;
+  --v-grid: 38 38 46;
+  --v-text: 248 250 252;
+  --v-muted: 148 163 184;
+  --v-blue: 96 165 250;
+  --v-purple: 167 139 250;
+  --v-orange: 251 191 36;
+  --v-yellow: 250 204 21;
+  --v-red: 248 113 113;
+  --v-green: 52 211 153;
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Base Layer
+   ═══════════════════════════════════════════════════════════ */
+@layer base {
+  body {
+    @apply bg-v-bg text-v-text antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Smooth theme transitions */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: 0.15s;
+    transition-timing-function: ease;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Component Layer
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-v-panel rounded-xl border border-v-grid/40 p-6;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-v-blue hover:bg-v-blue/90 active:bg-v-blue/80 text-white font-medium px-4 py-2 rounded-lg transition-all
+    disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-v-blue
+    shadow-sm hover:shadow;
+  }
+  .btn-secondary {
+    @apply bg-v-panel hover:bg-v-grid/30 active:bg-v-grid/40 text-v-text border border-v-grid/50 font-medium px-4 py-2 rounded-lg transition-all
+    shadow-sm hover:shadow;
+  }
+  .btn-danger {
+    @apply bg-v-red hover:bg-v-red/90 active:bg-v-red/80 text-white font-medium px-4 py-2 rounded-lg transition-all
+    shadow-sm hover:shadow;
+  }
+
+  /* Inputs */
+  .input-field {
+    @apply bg-v-bg border border-v-grid/60 rounded-lg px-4 py-2.5 text-v-text
+    placeholder-v-muted/50
+    focus:outline-none focus:ring-2 focus:ring-v-blue/30 focus:border-v-blue/60
+    transition-all w-full;
+  }
+
+  /* Sidebar links */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-v-muted hover:text-v-text hover:bg-v-grid/30 transition-all;
+  }
+  .sidebar-link-active {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-v-blue bg-v-blue/10 font-medium;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Light Mode Enhancements
+   ═══════════════════════════════════════════════════════════ */
+:root:not([data-theme='dark']) .card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+:root:not([data-theme='dark']) .btn-secondary {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Light sidebar & header — subtle border distinction */
+:root:not([data-theme='dark']) aside {
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.06);
+}
+:root:not([data-theme='dark']) header {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Dark Mode Enhancements
+   ═══════════════════════════════════════════════════════════ */
+[data-theme='dark'] .card {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Plotly Chart Text — ensure readability in light mode
+   ═══════════════════════════════════════════════════════════ */
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .xaxislayer-above text,
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .yaxislayer-above text,
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .legendtext,
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .titletext,
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .g-titles text,
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .ytick text,
+:root:not([data-theme='dark']) .js-plotly-plot .plotly .xtick text {
+  fill: #1f2937 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Scrollbar
+   ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--v-grid)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--v-muted) / 0.5); }
+
+/* ═══════════════════════════════════════════════════════════
+   Selection
+   ═══════════════════════════════════════════════════════════ */
+::selection {
+  background: rgb(var(--v-blue) / 0.2);
+  color: rgb(var(--v-text));
+}
